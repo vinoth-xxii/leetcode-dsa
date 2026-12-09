@@ -1,36 +1,24 @@
 class Solution {
-
-    public double getAverage(int left, int right, int[] nums, double result) {
-        if (result == Integer.MIN_VALUE) {
-            result = 0;
-            for (int i = left; i <= right; i++) {
-                result += nums[i];
-            }
+    public int getInitialSum(int[] nums, int k){
+        int sum = 0;
+        for(int i = 0; i < k; i++){
+            sum+=nums[i];
         }
-        else{
-            result-=nums[left-1];
-            result+=nums[right];
-        }
-
-        return result;
-
+        return sum;
     }
 
     public double findMaxAverage(int[] nums, int k) {
-        //how to achieve sliding in this problem
-        int left = 0;
-        int right = k - 1;
-        double max_avg = Integer.MIN_VALUE;
-        double avg = Integer.MIN_VALUE;
 
-        while (right < nums.length) {
-            avg = getAverage(left, right, nums, avg);
-            max_avg = Math.max(max_avg, avg);
-            left++;
-            right++;
+        int sum = getInitialSum(nums, k);
+        double max = sum;
+        int i = 0;
+        int j = k - 1;
+        while(j  < nums.length - 1){
+            sum-=nums[i++];
+            sum+=nums[++j];
+            max = Math.max(max, sum);
         }
-
-        return max_avg / (right - left + 1);
-
+        
+        return max/k;
     }
 }
