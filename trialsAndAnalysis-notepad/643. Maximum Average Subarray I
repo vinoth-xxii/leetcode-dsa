@@ -189,3 +189,66 @@ class Solution {
 
     }
 }
+
+
+-----------------------------------------------(Trying after longtime without revision)
+class Solution {
+    public int getInitialSum(int[] nums, int k){
+        int sum = 0;
+        for(int i = 0; i < k; i++){
+            sum+=nums[i];
+        }
+        return sum;
+    }
+
+    public double findMaxAverage(int[] nums, int k) {
+        /* would these be anycase where k value would be
+        greater than the n?
+        */
+
+        int sum = getInitialSum(nums, k);
+        int max = sum;
+        int i = 0;
+        int j = k;
+        while(j + 1 < nums.length){
+            sum-=nums[i++];
+            sum+=nums[++j];
+            max = Math.max(max, sum);
+        }
+
+        return max/4; // fuction is returning int
+    }
+}
+
+------------------------------------------------
+
+class Solution {
+    public int getInitialSum(int[] nums, int k){
+        int sum = 0;
+        for(int i = 0; i < k; i++){
+            sum+=nums[i];
+        }
+        return sum;
+    }
+
+    public double findMaxAverage(int[] nums, int k) {
+        /* would these be anycase where k value would be
+        greater than the n?
+        */
+
+        int sum = getInitialSum(nums, k);
+        double max = sum;
+        int i = 0;
+        int j = k - 1;
+        while(j  < nums.length - 1){
+            sum-=nums[i++];
+            sum+=nums[++j];
+            max = Math.max(max, sum);
+        }
+        
+        // return max/4; /*it strictly accuses their wil be 4 elemment, and fail when n = 1,2,3
+		because division by 4 */
+		
+		return max/k; //passed all the test cases
+    }
+}

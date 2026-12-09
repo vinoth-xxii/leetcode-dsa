@@ -1,0 +1,123 @@
+/* Find the height (root to leaf) of left and right subtree of the give root, then add them,
+   to get the longest path
+*/
+class Solution {
+    public int helper(TreeNode node){
+        if(node == null){
+            return 0;
+        }
+        int left = helper(node.left);
+        int right = helper(node.right);
+        return Math.max(left, right) + 1;
+    }
+    public int diameterOfBinaryTree(TreeNode root) {
+        if(root == null) return 0;
+
+        int leftSubtreeHeight = 0;
+        int rightSubtreeHeight = 0;
+        if(root.left != null){
+            leftSubtreeHeight = helper(root.left);
+        }
+        if(root.right != null){
+            rightSubtreeHeight = helper(root.right);
+        }
+        return leftSubtreeHeight + rightSubtreeHeight;
+    }
+}
+
+--------------------------------------------------------------------------------
+/*	If we are talking about the path, then from someone to that node there should be link, which are edges
+	but i am talking about the recursice call. From some consucutive calls we happened to get the results
+	also, fyi the max_varible could be changing, so we have to simply carry back, but how will be keep track of it with other variables?
+	
+	i am starting to think, that the previous approach of just comparing leaf is flaued.
+	
+	Consider you are in a maze, and think you are following a disciplined path.
+	
+	After could of thinking, could it be something haveing called "multi-sourced"? 
+	this came to my mind as we have have controlled multiple possibilities
+	
+*/
+
+
+
+---------------------------------------------------------------------------------
+
+/**
+    1. We must calculate height from left subtree and right subtree
+    i.e calculating length from THE LEAVES. There's no confusion there.
+
+    2. From the recursive calls, which we do to reach the leaves,
+    we calculate the left and right's height.
+    We sum both heights against current sum, then we return 
+    max(left, right) for previous recursive calls to calculate.
+
+    think of it like, max_diameter should be kept updaing somewhere,
+    but we have to return the height for each recursive calls.
+ */
+class Solution {
+    //[max_diameter, justLength]
+    public int[] helper(TreeNode node){ //we are passing node, and expecting array result
+        if(root == null){
+            return new int[]{0, 0};
+        }
+        int[] left = helper(node.left);
+        int[] right = helper(node.right);
+        
+        int max_length = Math.max(left[1], right[1]);
+        int max_diameter = Math.max((left[1] + right[1], );
+
+        return new int[]{}
+
+
+    }
+
+    public int diameterOfBinaryTree(TreeNode root) {
+        if(root == null) return 0;
+        int result = helper(root, 0);
+        return result[1];
+    }
+}
+
+-------------------------------------------------------------------------------- (working, passed all test cases)
+
+/**
+    1. We must calculate height from left subtree and right subtree
+    i.e calculating length from THE LEAVES. There's no confusion there.
+
+    2. From the recursive calls, which we do to reach the leaves,
+    we calculate the left and right's height.
+    We sum both heights against current sum, then we return 
+    max(left, right) for previous recursive calls to calculate.
+
+    think of it like, max_diameter should be kept updaing somewhere,
+    but we have to return the height for each recursive calls.
+ */
+
+
+/**
+get the current calculated length, update it require and then pass */
+class Solution {
+    //[length, height]
+    public int[] helper(TreeNode node){ //we are passing node, and expecting array result
+        if(node == null){
+            return new int[]{0, 0};
+        }
+        int[] left = helper(node.left);
+        int[] right = helper(node.right);
+        
+        int height = Math.max(left[1], right[1]) + 1;
+        int length = left[1] + right[1];
+        length = Math.max(length, Math.max(left[0], right[0]));
+
+        return new int[]{length, height};
+
+
+    }
+
+    public int diameterOfBinaryTree(TreeNode root) {
+        if(root == null) return 0;
+        int[] result = helper(root);
+        return result[0];
+    }
+}
