@@ -9,37 +9,32 @@
  * }
  */
 class Solution {
-    public ListNode swapNodes(ListNode head, int k) {
-        ListNode nodeA = head;
-        ListNode nodeB = head;
-        ListNode advance = head;
 
-        //imagaing starting from 1st position already, how many places do you want to move
-        for(int i = 0; i < k - 1; i++){
-            nodeA = nodeA.next;
-        }
-
-        //let's us find the nodeB's correct address
-        //should it be advance or advance.next?
-        //how long whould you wish to make nodeB wait if k = 1, no wait
-        //and defanatily not equal to right
-        int count = 0;
-        while(advance != null){
-            if(count > k - 1){
-                advance = advance.next;
-                nodeB = nodeB.next;
-            }
-            else{
-                advance = advance.next;
-                count++;
-            }
-        }
-
-        int temp = nodeB.val;
-        nodeB.val = nodeA.val;
-        nodeA.val = temp;
-
-        return head;
+    public void swapValues(ListNode leftNode, ListNode rightNode){
+        int temp = leftNode.val;
+        leftNode.val = rightNode.val;
+        rightNode.val = temp;
     }
 
+    public ListNode swapNodes(ListNode head, int k) {
+        ListNode left = head;
+        ListNode right = head;
+
+        ListNode foundLeft = null;
+
+        while(k > 1){
+            left = left.next;
+            k--;
+        }
+
+        foundLeft = left;
+
+        while(left.next != null){
+            right = right.next;
+            left = left.next;
+        }
+
+        swapValues(foundLeft, right);
+        return head;
+    }
 }
