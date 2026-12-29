@@ -57,7 +57,9 @@ class Solution {
 
 
 ------------------------------------- 100% working, needs effective way though
-
+/* In the below solution, we are using address of opening and closing brackets
+   in any situation opening bracket will come before closing for valid arrangement
+*/
 class Solution {
 
     public String removeChars(String str, HashSet indices) {
@@ -90,7 +92,7 @@ class Solution {
         int pt_2 = 0;
 
         while (pt_1 < open.size() && pt_2 < close.size()) {
-            if (open.get(pt_1) > close.get(pt_2)) {
+            if (open.get(pt_1) > close.get(pt_2)) { //if the address of closing is less than address of opening
                 index.add(close.get(pt_2));
                 pt_2++;
             } else {
