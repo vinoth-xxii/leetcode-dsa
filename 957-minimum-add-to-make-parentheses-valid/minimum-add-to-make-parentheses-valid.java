@@ -1,22 +1,25 @@
 class Solution {
     public int minAddToMakeValid(String s) {
-        int str_length = s.length();
-        int open = 0;
-        int close = 0;
-        for(int i = 0; i < str_length; i++){
-            if(s.charAt(i) == '('){
-                open++;
-            }//closed brac
-            else{
-                if(open > 0){
-                    open--;
-                }
+        Stack<Character> _stack = new Stack<>();
+        int inValidClosing = 0;
+        for(char c : s.toCharArray()){
+            if(c == '('){
+                _stack.push(c);
+            }
+            else if(c == ')'){
+                if(!_stack.isEmpty()) _stack.pop();
                 else{
-                    close++;
+                    inValidClosing++;
                 }
             }
         }
-        
-        return close + open;
+
+        int inValidOpenings = 0;
+        while(!_stack.isEmpty()){
+            inValidOpenings++;
+            _stack.pop();
+        }
+
+        return inValidOpenings + inValidClosing;
     }
 }
