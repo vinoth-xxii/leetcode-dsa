@@ -1,0 +1,235 @@
+class Solution {
+    public int[] nextGreaterElement(int[] nums1, int[] nums2) {
+       Stack<Integer[]> _stack = new Stack<>();
+       int[] nextGreaterElementIndices = new int[nums2.length];
+
+       for(int i = nums2.length; i >= 0; i--){
+            if(stack.isEmpty()){
+                stack.push(new int[]{i, nums[i]});
+                nextGreaterElementIndices[i] = -1;
+            }
+            else{
+                while(!stack.isEmpty() && stack.peek()[1] < nums[])
+            }
+       }
+    }
+}
+
+-------------------------------------------------------------------
+
+class Solution {
+    public int[] nextGreaterElement(int[] nums1, int[] nums2) {
+       Stack<Integer> _stack = new Stack<>();
+       int[] nextGreaterElementIndices = new int[nums2.length];
+
+       for(int i = nums2.length; i >= 0; i--){
+           boolean foundGreatest = false;
+           while(!_stack.isEmpty()){
+                int index = _stack.peek();
+                if(nums2[index] < nums2[i]){ //removing all the smaller elements indices
+                    _stack.pop();
+                }
+                else{
+                    _stack.push(i);
+                    foundGreatest = true;
+                    break;
+                }
+           }
+           if(!foundGreatest){
+                _stack.push(i);
+                nextGreaterElementIndices = -1;
+           }
+           else{
+                nextGreaterElementIndices = _stack.peek();
+           }
+       }
+    }
+}
+
+
+
+---------------------------------------------
+
+class Solution {
+    public int[] nextGreaterElement(int[] nums1, int[] nums2) {
+        Map<Integer, Integer> indicesOfNextGreater = new HashMap<>();
+        Stack<Integer> aStack = new Stack<>();
+
+        for(int i = num2.length - 1; i >= 0; i--){
+            aStack = 
+            indecesOfNextGreater.put(nums2[i], getIndexNextGreater(aStack));
+        }
+    }
+}
+
+---------------------------------------------
+
+class Solution {
+
+    public Stack<Integer> updateStack(Stack<Integer> stack, int currentPosition){
+        if(stack.isEmpty())
+    }
+
+    public int[] nextGreaterElement(int[] nums1, int[] nums2) {
+        Map<Integer, Integer> indicesOfNextGreater = new HashMap<>();
+        Stack<Integer> aStack = new Stack<>();
+
+        for(int i = num2.length - 1; i >= 0; i--){
+            aStack = updateStack(aStack, i);
+            int index = (stack.isEmpty()) ? -1 : stack.peek();
+            indecesOfNextGreater.put(nums2[i], index);
+
+            aStack.push(nums2[i]);
+
+        }
+    }
+}
+
+-------------------------------------------- Need to remove else to enable return for updateStackFunction, refer next implemenatation
+
+class Solution {
+
+    public Stack<Integer> updateStack(Stack<Integer> stack, int currentPosition, int[] nums2){
+        if(stack.isEmpty()){
+            return stack;
+        }
+        else if(nums2[stack.peek()] < nums2[currentPosition]){
+            stack.pop();
+            updateStack(stack, currentPosition, nums2);
+        }
+        else{
+            return stack;
+        }
+    }
+
+    public int[] nextGreaterElement(int[] nums1, int[] nums2) {
+        Map<Integer, Integer> indicesOfNextGreater = new HashMap<>();
+        Stack<Integer> aStackOfIndeces = new Stack<>();
+
+        for(int i = nums2.length - 1; i >= 0; i--){
+            aStackOfIndeces = updateStack(aStackOfIndeces, i, nums2);
+            int index = (aStackOfIndeces.isEmpty()) ? -1 : aStackOfIndeces.peek();
+            indicesOfNextGreater.put(nums2[i], index);
+
+            aStackOfIndeces.push(i);
+
+        }
+
+        int result[] = new int[nums1.length];
+
+        for(int i = 0; i < nums1.length; i++){
+            result[i] = indicesOfNextGreater.get(nums1[i]);
+        }
+
+        return result;
+    }
+}
+
+-------------------------------------------------- It's correct but we need to return the array consisting of values, and not their indices
+
+class Solution {
+
+    public Stack<Integer> updateStack(Stack<Integer> stack, int currentPosition, int[] nums2){
+        if(stack.isEmpty()){
+            return stack;
+        }
+        else if(nums2[stack.peek()] < nums2[currentPosition]){
+            stack.pop();
+            updateStack(stack, currentPosition, nums2);
+        }
+        return stack;
+    }
+
+    public int[] nextGreaterElement(int[] nums1, int[] nums2) {
+        Map<Integer, Integer> indicesOfNextGreater = new HashMap<>();
+        Stack<Integer> aStackOfIndeces = new Stack<>();
+
+        for(int i = nums2.length - 1; i >= 0; i--){
+            aStackOfIndeces = updateStack(aStackOfIndeces, i, nums2);
+            int index = (aStackOfIndeces.isEmpty()) ? -1 : aStackOfIndeces.peek();
+            indicesOfNextGreater.put(nums2[i], index);
+
+            aStackOfIndeces.push(i);
+
+        }
+
+        int result[] = new int[nums1.length];
+
+        for(int i = 0; i < nums1.length; i++){
+            result[i] = indicesOfNextGreater.get(nums1[i]);
+        }
+
+        return result;
+    }
+}
+
+------------------------------------------------- It's correct but we need to return the array consisting of values, and not their indices
+
+class Solution {
+
+    public Stack<Integer> updateStack(Stack<Integer> stack, int currentPosition, int[] nums2){
+        if(!stack.isEmpty() && nums2[stack.peek()] < nums2[currentPosition]){
+            stack.pop();
+            updateStack(stack, currentPosition, nums2);
+        }
+        return stack;
+    }
+
+    public int[] nextGreaterElement(int[] nums1, int[] nums2) {
+        Map<Integer, Integer> indicesOfNextGreater = new HashMap<>();
+        Stack<Integer> aStackOfIndeces = new Stack<>();
+
+        for(int i = nums2.length - 1; i >= 0; i--){
+            aStackOfIndeces = updateStack(aStackOfIndeces, i, nums2);
+            int index = (aStackOfIndeces.isEmpty()) ? -1 : aStackOfIndeces.peek();
+            indicesOfNextGreater.put(nums2[i], index);
+
+            aStackOfIndeces.push(i);
+
+        }
+
+        int result[] = new int[nums1.length];
+
+        for(int i = 0; i < nums1.length; i++){
+            result[i] = indicesOfNextGreater.get(nums1[i]);
+        }
+
+        return result;
+    }
+}
+
+
+------------------------------------------------------------
+
+class Solution {
+
+    public Stack<Integer> updateStack(Stack<Integer> stack, int currentValue){
+        if(!stack.isEmpty() && stack.peek() < currentValue){
+            stack.pop();
+            updateStack(stack, currentValue);
+        }
+        return stack;
+    }
+
+    public int[] nextGreaterElement(int[] nums1, int[] nums2) {
+        Map<Integer, Integer> valuesOfNextGreater = new HashMap<>();
+        Stack<Integer> aStack = new Stack<>();
+
+        for(int i = nums2.length - 1; i >= 0; i--){
+            aStack = updateStack(aStack, nums2[i]);
+            int value = (aStack.isEmpty()) ? -1 : aStack.peek();
+            valuesOfNextGreater.put(nums2[i], value);
+
+            aStack.push(nums2[i]);
+
+        }
+
+        int result[] = new int[nums1.length];
+
+        for(int i = 0; i < nums1.length; i++){
+            result[i] = valuesOfNextGreater.get(nums1[i]);
+        }
+
+        return result;
+    }
+}

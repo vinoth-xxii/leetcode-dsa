@@ -1,12 +1,20 @@
+/* I remember now, that i took some time to come up with effective solution. Below is exmplnation for just
+the below code.
+
+For each location of the array, i am calcualting cumulative sum from 0th index till the current index.
+But, this is not the correct logic, the approach doesn't remove unnecessay elements in the left.
+
+*/
 class Solution {
     public int maxSubArray(int[] nums) {
-        int[] arr = new int[nums.length];
-        for(int i = 0; i < nums.length; i++){
-            arr[i] = nums[i];
+        int[] arr = new int[nums.length]; //creating an array
+        for(int i = 0; i < nums.length; i++){ 
+            arr[i] = nums[i];			 //copying the given array to the newly created array(arr)
         }
 
-        int max_sum = Integer.MIN_VALUE;
-        for(int k = 1; k < nums.length; k++){
+        int max_sum = Integer.MIN_VALUE; //just creating and initialising variable
+        for(int k = 1; k < nums.length; k++){ //commenting codes when visiting after very long time. If remember now, that i was spending quite some time
+											//refer the above for what i was trying to implement.
             arr[k] += arr[k-1];
         }
 
